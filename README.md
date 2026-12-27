@@ -2,7 +2,7 @@
 
 A Christmas tree website where anyone can hang a gift with a message for me. Everyone who opens the page sees the same tree, and new gifts show up live without refreshing.
 
-**Try it:** 
+**Try it: https://lancegonzalezm-boop.github.io/crismiss/** 
 
 <img width="1903" height="903" alt="image" src="https://github.com/user-attachments/assets/c3c156f7-e9e5-485a-947c-40d4a49466aa" />
 
