@@ -55,7 +55,7 @@ function showGift(gift) {
     tree.appendChild(image);
 
     giftCount = giftCount + 1;
-    count.textContent = "gifts: " + giftCount;
+    count.textContent = giftCount + " gifts!";
 }
 
 // 5. Listen for live updates from Firebase
@@ -98,14 +98,21 @@ tree.addEventListener("click", function (event) {
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     const picture = form.querySelector("input[name='gift']:checked").value;
+    const name = nameInput.value.trim();
+    const message = messageInput.value.trim();
 
-    notebook.push({
-        name: nameInput.value.trim(),
-        message: messageInput.value.trim(),
-        picture: picture,
-        x: tapX,
-        y: tapY
-    });
+    if (name === "" || message === "") {
+     alert("write a name and a message first :]");
+        return;
+}
+
+notebook.push({
+    name: name,
+    message: message,
+    picture: picture,
+    x: tapX,
+    y: tapY
+});
 
     messageInput.value = "";
     writeBox.close();
