@@ -55,7 +55,11 @@ function showGift(gift) {
     tree.appendChild(image);
 
     giftCount = giftCount + 1;
-    count.textContent = giftCount + " gifts!";
+        if (giftCount === 1) {
+        count.textContent = "1 gift!";
+        } else {
+        count.textContent = giftCount + " gifts!";
+}
 }
 
 // 5. Listen for live updates from Firebase
