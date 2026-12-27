@@ -1,0 +1,274 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at 50% 25%, #233349 0%, #182232 65%, #111824 100%);
+    color: #eef4f8;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    padding: 16px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Gentle CSS Falling Snow */
+.snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+        radial-gradient(3px 3px at 15% 20%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(2px 2px at 45% 60%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+        radial-gradient(4px 4px at 75% 30%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 80%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+        radial-gradient(3px 3px at 30% 85%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(2px 2px at 60% 15%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+    background-size: 400px 400px;
+    animation: snowfall 18s linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        background-position: 0px 0px;
+    }
+    100% {
+        background-position: 80px 400px;
+    }
+}
+
+/* Keep page content above the snow */
+h1, p, #tree, button {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+#count, #hint {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 20px;
+    color: #c8d8e8;
+    margin-top: 4px;
+}
+
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
+
+#treeImage {
+    display: block;
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+#tree.placing {
+    outline: 3px dashed #f4c97a;
+    border-radius: 12px;
+}
+
+button {
+    background: #f4c97a;
+    color: #182232;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 20px;
+    padding: 8px 22px;
+    border: 2px solid #f4c97a;
+    border-radius: 999px;
+    cursor: pointer;
+    margin: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #f7d694;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+}
+
+.outline:hover {
+    background: rgba(244, 201, 122, 0.12);
+}
+
+/* Gifts hanging on the tree */
+.gift {
+    position: absolute;
+    width: 10%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.gift:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+#tree.placing .gift {
+    pointer-events: none;
+}
+
+/* Pop-ups (Dialogs) */
+dialog {
+    background: #1e2a3c;
+    color: #eef4f8;
+    border: 2px solid #384c6b;
+    border-radius: 20px;
+    padding: 24px;
+    width: 90vw;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    font-family: 'Patrick Hand', cursive;
+}
+
+dialog::backdrop {
+    background: rgba(9, 14, 22, 0.72);
+    backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 36px;
+    color: #f4c97a;
+    margin: 0 0 12px 0;
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+#form > p {
+    margin: 4px 0 8px 0;
+    font-size: 20px;
+}
+
+/* Gift / Ornament Picker */
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 64px;
+    height: 64px;
+    padding: 6px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.05);
+    border: 3px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+#picker img:hover {
+    transform: scale(1.06);
+}
+
+#picker input:checked + img {
+    border-color: #f4c97a;
+    background: rgba(244, 201, 122, 0.18);
+}
+
+/* Text inputs & labels */
+label {
+    font-size: 19px;
+    color: #c8d8e8;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    background: #131b28;
+    color: #eef4f8;
+    border: 1.5px solid #384c6b;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 19px;
+    outline: none;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #f4c97a;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.note {
+    font-size: 16px;
+    color: #9cb2c9;
+    text-align: center;
+    margin: 12px 0;
+}
+
+#form button {
+    width: 100%;
+    margin: 4px 0;
+}
+
+/* Reading Pop-up */
+#readBox {
+    text-align: center;
+}
+
+#readGift {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    margin: 4px auto 8px auto;
+}
+
+#readMessage {
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    line-height: 1.3;
+    color: #eef4f8;
+    background: #131b28;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 8px 0;
+    word-wrap: break-word;
+}
+
+#readName {
+    font-size: 19px;
+    color: #f4c97a;
+    margin-bottom: 14px;
+}
