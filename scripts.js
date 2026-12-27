@@ -32,6 +32,7 @@ const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
 
 // 3. Variables that track state
+const treeImage = document.getElementById("treeImage");
 let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
@@ -60,6 +61,8 @@ function showGift(gift) {
         } else {
         count.textContent = giftCount + " gifts!";
 }
+    const glow = Math.min(10 + giftCount * 4, 70);
+        treeImage.style.filter = "drop-shadow(0 0 " + glow + "px #f4c97a)";
 }
 
 // 5. Listen for live updates from Firebase
